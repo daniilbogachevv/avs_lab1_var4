@@ -1,6 +1,8 @@
 #!/bin/bash
 
-# 1. Создание дерева каталогов и файлов
+chmod -R u+w ~/lab0/claude_monet ~/lab0/arcobaleno 2>/dev/null
+rm -rf ~/lab0/claude_monet ~/lab0/arcobaleno ~/lab0/critic_visit
+
 mkdir -p ~/lab0
 cd ~/lab0 || exit 1
 mkdir -p claude_monet/kitchen claude_monet/chef_office claude_monet/tasting_room arcobaleno/kitchen arcobaleno/office arcobaleno/archive
@@ -48,7 +50,6 @@ printf "Ресторанный критик посетит оба рестора
 После этого отправится в Arcobaleno
 " > critic_visit
 
-# 2. Установка прав доступа
 chmod u=rwx,go=rx claude_monet
 chmod 750 claude_monet/kitchen
 chmod 644 claude_monet/kitchen/old_menu
@@ -68,7 +69,6 @@ chmod u=rwx,g=rx,o= arcobaleno/archive
 chmod 640 arcobaleno/archive/review_archive
 chmod u=rw,go=r critic_visit
 
-# 3. Копирование, перемещение и создание ссылок
 cp arcobaleno/kitchen/katya_recipe claude_monet/kitchen/new_recipe
 cp -r arcobaleno/archive claude_monet/chef_office/reviews_copy
 ln -s ../kitchen/katya_recipe arcobaleno/office/chef_recipe
@@ -77,22 +77,5 @@ ln critic_visit claude_monet/tasting_room/critic_copy
 cat claude_monet/kitchen/old_menu arcobaleno/kitchen/italian_menu > claude_monet/tasting_room/menu_comparison
 cat claude_monet/tasting_room/leva_comment >> critic_visit
 mv claude_monet/chef_office/barinov_notes claude_monet/tasting_room/chef_verdict
-
-# 4. Поиск, фильтрация и обработка данных
-ls -lR ~/lab0 | grep "^-" | grep -v "copy" | sort -k5,5nr | head -n 5
-grep -rhiE "баринов|катя" claude_monet arcobaleno | grep -vi "десерт" | sort | head -n 6
-grep -rl "блюд" claude_monet/kitchen arcobaleno/kitchen | wc -l
-tail -qn 2 claude_monet/kitchen/*_menu arcobaleno/kitchen/*_menu | grep -iE "десерт|суп" | sort -r
-grep -vi "десерт" claude_monet/tasting_room/menu_comparison | sort -r | head -n 4 | wc -w
-ls -liR ~/lab0 | grep -E "^[0-9]+[[:space:]]+-[^[:space:]]{9}[[:space:]]+2[[:space:]]" | sort -k1,1n
-grep -rhiE "гост|меню" claude_monet/chef_office/reviews_copy | grep -v "Елена" | sort | wc -l
-
-# 5. Удаление файлов, ссылок и каталогов
-rm arcobaleno/kitchen/katya_recipe
-rm arcobaleno/office/chef_recipe
-rm rival_kitchen
-rm critic_visit
-rm claude_monet/tasting_room/critic_copy
-rm arcobaleno/archive/review_archive
-rmdir arcobaleno/archive
-rm -r claude_monet/chef_office/reviews_copy
+echo -e "Развёртывание структуры файловой системы
+Базовая структура и связи Варианта 4 созданы"
